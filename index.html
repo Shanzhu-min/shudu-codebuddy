@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数独游戏 - 小清新风格</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="logo">🧩 数独游戏</h1>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn">🌿</button>
+            </div>
+        </header>
+
+        <!-- 主游戏区域 -->
+        <main class="game-container">
+            <!-- 左侧控制面板 -->
+            <aside class="control-panel">
+                <div class="difficulty-section">
+                    <h3>选择难度</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="beginner">
+                            <span class="difficulty-name">入门</span>
+                            <span class="difficulty-desc">~9个空格</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="difficulty-name">简单</span>
+                            <span class="difficulty-desc">~35个空格</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <span class="difficulty-name">中等</span>
+                            <span class="difficulty-desc">~50个空格</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="difficulty-name">困难</span>
+                            <span class="difficulty-desc">~65个空格</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="timer-section">
+                        <h4>⏱️ 游戏时间</h4>
+                        <div class="timer" id="timer">00:00</div>
+                        <div class="best-time" id="bestTime">最佳: --:--</div>
+                    </div>
+
+                    <div class="hints-section">
+                        <label class="switch">
+                            <input type="checkbox" id="hintsToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>智能提示</span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn" id="newGameBtn">🎮 新游戏</button>
+                        <button class="action-btn" id="pauseBtn">⏸️ 暂停</button>
+                        <button class="action-btn" id="resetBtn">🔄 重置</button>
+                        <button class="action-btn" id="checkBtn">✅ 检查</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 数独网格 -->
+            <div class="sudoku-container">
+                <div class="sudoku-grid" id="sudokuGrid">
+                    <!-- 9x9网格将通过JavaScript生成 -->
+                </div>
+                
+                <!-- 游戏状态提示 -->
+                <div class="game-status" id="gameStatus"></div>
+            </div>
+
+            <!-- 右侧数字面板 -->
+            <aside class="number-panel">
+                <h4>数字输入</h4>
+                <div class="number-grid">
+                    <button class="number-btn" data-number="1">1</button>
+                    <button class="number-btn" data-number="2">2</button>
+                    <button class="number-btn" data-number="3">3</button>
+                    <button class="number-btn" data-number="4">4</button>
+                    <button class="number-btn" data-number="5">5</button>
+                    <button class="number-btn" data-number="6">6</button>
+                    <button class="number-btn" data-number="7">7</button>
+                    <button class="number-btn" data-number="8">8</button>
+                    <button class="number-btn" data-number="9">9</button>
+                    <button class="number-btn erase-btn" data-number="0">🗑️</button>
+                </div>
+
+                <div class="hint-panel" id="hintPanel">
+                    <h4>💡 智能提示</h4>
+                    <div class="hint-content" id="hintContent">
+                        选择一个空格查看提示
+                    </div>
+                    <button class="hint-btn" id="getHintBtn">获取提示</button>
+                </div>
+
+                <div class="print-section">
+                    <h4>🖨️ 打印选项</h4>
+                    <button class="print-btn" id="printSingleBtn">打印当前题目</button>
+                    <button class="print-btn" id="printMultipleBtn">打印4题合集</button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 移动端数字面板 -->
+        <div class="mobile-number-panel" id="mobileNumberPanel">
+            <div class="mobile-numbers">
+                <button class="mobile-number-btn" data-number="1">1</button>
+                <button class="mobile-number-btn" data-number="2">2</button>
+                <button class="mobile-number-btn" data-number="3">3</button>
+                <button class="mobile-number-btn" data-number="4">4</button>
+                <button class="mobile-number-btn" data-number="5">5</button>
+                <button class="mobile-number-btn" data-number="6">6</button>
+                <button class="mobile-number-btn" data-number="7">7</button>
+                <button class="mobile-number-btn" data-number="8">8</button>
+                <button class="mobile-number-btn" data-number="9">9</button>
+                <button class="mobile-number-btn erase-btn" data-number="0">🗑️</button>
+            </div>
+            <div class="mobile-controls">
+                <button class="mobile-control-btn" id="mobileHintBtn">💡</button>
+                <button class="mobile-control-btn" id="mobilePauseBtn">⏸️</button>
+                <button class="mobile-control-btn" id="mobileNewGameBtn">🎮</button>
+                <button class="mobile-control-btn" id="mobilePrintBtn">🖨️</button>
+            </div>
+        </div>
+
+        <!-- 游戏完成弹窗 -->
+        <div class="modal" id="completionModal">
+            <div class="modal-content">
+                <div class="completion-animation">🎉</div>
+                <h2>恭喜完成！</h2>
+                <div class="completion-stats">
+                    <p>完成时间: <span id="finalTime"></span></p>
+                    <p>难度级别: <span id="finalDifficulty"></span></p>
+                    <p id="newRecord" class="new-record" style="display: none;">🏆 新纪录！</p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn primary" id="playAgainBtn">再来一局</button>
+                    <button class="modal-btn secondary" id="changeDifficultyBtn">更换难度</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暂停遮罩 -->
+        <div class="pause-overlay" id="pauseOverlay">
+            <div class="pause-content">
+                <h2>⏸️ 游戏已暂停</h2>
+                <button class="resume-btn" id="resumeBtn">继续游戏</button>
+            </div>
+        </div>
+
+        <!-- 打印样式 -->
+        <div class="print-container" id="printContainer" style="display: none;">
+            <!-- 打印内容将通过JavaScript生成 -->
+        </div>
+    </div>
+
+    <script src="sudoku-generator.js"></script>
+    <script src="sudoku-solver.js"></script>
+    <script src="game-logic.js"></script>
+    <script src="ui-controller.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

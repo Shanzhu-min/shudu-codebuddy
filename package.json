@@ -1,0 +1,35 @@
+{
+  "name": "sudoku-game",
+  "version": "1.0.0",
+  "description": "一个现代化的在线数独游戏，支持多难度级别、智能提示系统和响应式设计",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "dev": "python -m http.server 8080",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "sudoku",
+    "game",
+    "puzzle",
+    "javascript",
+    "html5",
+    "css3",
+    "responsive",
+    "mobile-friendly"
+  ],
+  "author": "CodeBuddy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/sudoku-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/sudoku-game/issues"
+  },
+  "homepage": "https://github.com/your-username/sudoku-game#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
