@@ -44,7 +44,7 @@
 
 ## 🚀 在线体验
 
-**🌐 [立即体验数独游戏](https://sudoku-game-chi.vercel.app)**
+**🌐 [立即体验数独游戏](https://shudu-codebuddy.vercel.app)**
 
 ## 🛠️ 技术栈
 
@@ -57,7 +57,7 @@
 ## 📦 项目结构
 
 ```
-sudoku-game/
+shudu-codebuddy/
 ├── index.html              # 主页面
 ├── styles.css              # 样式文件
 ├── app.js                  # 应用入口
@@ -100,8 +100,8 @@ sudoku-game/
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/your-username/sudoku-game.git
-cd sudoku-game
+git clone https://github.com/Shanzhu-min/shudu-codebuddy.git
+cd shudu-codebuddy
 ```
 
 2. **启动本地服务器**
@@ -204,9 +204,9 @@ php -S localhost:8080
 
 如有问题或建议，请通过以下方式联系：
 
-- 📧 Email: your-email@example.com
-- 🐛 Issues: [GitHub Issues](https://github.com/your-username/sudoku-game/issues)
-- 💬 Discussions: [GitHub Discussions](https://github.com/your-username/sudoku-game/discussions)
+- 📧 Email: shanzhu.min@example.com
+- 🐛 Issues: [GitHub Issues](https://github.com/Shanzhu-min/shudu-codebuddy/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/Shanzhu-min/shudu-codebuddy/discussions)
 
 ---
 

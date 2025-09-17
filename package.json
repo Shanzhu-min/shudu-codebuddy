@@ -1,5 +1,5 @@
 {
-  "name": "sudoku-game",
+  "name": "shudu-codebuddy",
   "version": "1.0.0",
   "description": "一个现代化的在线数独游戏，支持多难度级别、智能提示系统和响应式设计",
   "main": "index.html",
@@ -19,16 +19,16 @@
     "responsive",
     "mobile-friendly"
   ],
-  "author": "CodeBuddy",
+  "author": "Shanzhu-min",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/sudoku-game.git"
+    "url": "https://github.com/Shanzhu-min/shudu-codebuddy.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/sudoku-game/issues"
+    "url": "https://github.com/Shanzhu-min/shudu-codebuddy/issues"
   },
-  "homepage": "https://github.com/your-username/sudoku-game#readme",
+  "homepage": "https://github.com/Shanzhu-min/shudu-codebuddy#readme",
   "engines": {
     "node": ">=14.0.0"
   }
