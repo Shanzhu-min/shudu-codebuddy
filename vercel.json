@@ -1,6 +1,10 @@
 {
   "version": 2,
   "name": "shudu-codebuddy",
+  "buildCommand": "",
+  "outputDirectory": "./",
+  "installCommand": "",
+  "devCommand": "",
   "headers": [
     {
       "source": "/(.*)",
